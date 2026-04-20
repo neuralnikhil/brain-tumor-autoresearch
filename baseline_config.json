@@ -1,0 +1,42 @@
+{
+  "lr": 1e-4,
+  "batch_size": 16,
+  "epochs": 40,
+  "weight_decay": 1e-5,
+  "img_size": 256,
+  "num_workers": 4,
+  "seed": 42,
+  "use_amp": true,
+  "warm_start": true,
+  "gradient_clip": 1.0,
+  "model": {
+    "features": [64, 128, 256, 512],
+    "bottleneck_factor": 2,
+    "attention_reduction": 4,
+    "dropout": 0.0
+  },
+  "loss": {
+    "type": "bce_dice",
+    "bce_weight": 0.5,
+    "dice_weight": 0.5
+  },
+  "optimizer": {
+    "type": "adam"
+  },
+  "scheduler": {
+    "type": "plateau",
+    "factor": 0.5,
+    "patience": 10
+  },
+  "augmentation": {
+    "hflip_prob": 0.5,
+    "vflip_prob": 0.3,
+    "rot90_prob": 0.3,
+    "intensity_prob": 0.2,
+    "intensity_range": [0.9, 1.1],
+    "noise_prob": 0.1,
+    "noise_std": 0.02,
+    "elastic_prob": 0.0,
+    "cutout_prob": 0.0
+  }
+}

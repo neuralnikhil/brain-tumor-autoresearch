@@ -1,0 +1,10 @@
+torch>=2.0
+numpy
+Pillow
+scipy
+scikit-learn
+matplotlib
+tqdm
+pyvegas
+langchain
+langchain-core
